@@ -1,0 +1,39 @@
+<html>
+
+<head>
+    <title>Stress Test</title>
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-environment-component@1.5.x/dist/aframe-environment-component.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.7.0/dist/aframe-extras.min.js"></script>
+</head>
+
+<body>
+    <a-scene stats="true">
+        <a-assets>
+            <a-asset-item id="range" src="models/env-small.glb"></a-asset-item>
+        </a-assets>
+        <a-entity gltf-model="#range" scale="0.5 0.5 0.5" position="0 -1.5 0"></a-entity>
+
+        <a-ocean color="#00a3d7" width="110" depth="250" density="15" speed="1.5" position="77.909 2 0.337"></a-ocean>
+
+        <a-box position="-1 3 0" color="tomato"></a-box>
+        <a-entity environment="preset: forest; dressingAmount: 1000; fog:0.7; stageSize: 250; groundTexture: walkernoise; seed: 2"></a-entity>
+
+        <a-entity id="player" camera position="-93.667 4 75.314" 
+            look-controls="pointerLockEnabled: true"
+            animation__1="property: position; to: -93.667 2.5 29.048; dur: 7500;"
+            animation__2="property: position; to: -83.125 2.8 2.062; dur: 4500; easing: linear; startEvents: animationcomplete__1"
+            animation__3="property: position; to: -60.544 3.4 -26.416; dur: 5500; easing: linear; startEvents: animationcomplete__2"
+            animation__4="property: position; to: -41.033 4.0 -46.946; dur: 4500; easing: linear; startEvents: animationcomplete__3"
+            animation__5="property: position; to: -3.707 9.6 -47.260; dur: 4750; easing: linear; startEvents: animationcomplete__4"
+            animation__6="property: position; to: 48.108 10 -47.260; dur: 4750; easing: linear; startEvents: animationcomplete__5"
+            animation__7="property: position; to: 52.814 14.793 -47.260; dur: 2500; easing: linear; startEvents: animationcomplete__6"
+            animation__8="property: position; to: 33.463 131.717 38.649; dur: 12000; easing: linear; startEvents: animationcomplete__6">
+            <a-cursor color="#FAFAFA"></a-cursor>
+            
+        </a-entity>
+
+    </a-scene>
+</body>
+
+</html>
