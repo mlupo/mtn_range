@@ -1,6 +1,4 @@
-# Readme
-
-## A Mountain
+# A Mountain
 This is an A-frame project, using two additional scripts for the environment, along with a mountain range in the models folder.
 
 ### Usage
