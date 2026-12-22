@@ -1,39 +1,82 @@
 <html>
 
 <head>
-    <title>Stress Test</title>
-    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
-    <script src="https://unpkg.com/aframe-environment-component@1.5.x/dist/aframe-environment-component.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.7.0/dist/aframe-extras.min.js"></script>
+  <title>A-Frame A-Frame Spline Follower Component Component - Basic</title>
+  <meta name="description" content="Basic example for A-Frame Spline Follower Component.">
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+  <script src="https://unpkg.com/aframe-curves@1.0.0/build/curve.min.js"></script>
+  <script src="https://unpkg.com/aframe-event-set-component@5.0.0/dist/aframe-event-set-component.min.js"></script>
+  <script src="https://unpkg.com/aframe-layout-component@5.3.0/dist/aframe-layout-component.min.js"></script>
+  <script>
+    AFRAME.registerComponent('follow-path', {
+      schema: {
+        curve: {
+          default: 'a-curve'
+        }, // css selector
+        incrementBy: {
+          default: 0.01
+        },
+        throttleTo: {
+          default: 30
+        },
+      },
+      init() {
+        this.tick = AFRAME.utils.throttleTick(this.tick, this.data.throttleTo, this);
+        this.curve = document.querySelector(this.data.curve);
+        console.log(this.curve);
+      },
+      currentPercent: 0,
+      newPos: {}, // better garbage handling
+      tick() {
+        if (this.currentPercent <= 0.95) {
+          this.currentPercent = this.currentPercent > (1 - this.data.incrementBy) ? 0 : this.currentPercent + this.data.incrementBy;
+          this.newPos = this.curve.components.curve.curve.getPoint(this.currentPercent);
+          this.el.setAttribute('position', this.newPos);
+        }
+      },
+    })
+  </script>
 </head>
 
 <body>
-    <a-scene embedded stats="true">
-        <a-assets>
-            <a-asset-item id="range" src="models/env-small.glb"></a-asset-item>
-        </a-assets>
-        <a-entity material="color: #FCB241" gltf-model="#range" scale="0.5 0.5 0.5" position="0 -1.5 0"></a-entity>
+  <a-scene stats="true">
+    <a-assets>
+      <a-asset-item id="boat" src="models/boat.glb"></a-asset-item>
+      <a-mixin id="click_vis" event-set__changeVis="_event: click; visible: false"></a-mixin>
+      <a-mixin id="small_boat" gltf-model="#boat" scale="0.25 0.25 0.25"></a-mixin>
+      <a-mixin id="red_box" geometry="primitive:box; height:0.5; width:0.5; depth:0.5" material="color: red" animation="property: rotation; to: 0 360 0; loop: true; dur: 5000; easing:linear"></a-mixin>
+      <a-mixin id="followTrack1" follow-path="curve:#track1; incrementBy:0.001; throttleTo:30"></a-mixin>
+    </a-assets>
+    <a-sky material="color: #54008C; fog: false; radius:100"></a-sky>
 
-        <!-- <a-ocean color="#00a3d7" width="110" depth="250" density="15" speed="1.5" position="77.909 2.5 0.337"></a-ocean> -->
-        
-
-        <a-box position="-1 3 0" color="tomato"></a-box>
-        <a-entity id="rocks" environment="preset: none; dressingAmount: 900; stageSize: 250; seed: 3; dressing: stones; dressingColor: #aaaaaa; ground: none; dressingScale: 6; lighting: none; skyType: none; active: true;"></a-entity>
-        <a-entity id="trees" environment="preset: forest; dressingAmount: 1000; fog:0; stageSize: 250; groundTexture: walkernoise; seed: 2"></a-entity>
-
-        <a-entity id="player" camera position="-93.667 4 75.314" 
-            look-controls="pointerLockEnabled: true"
-            animation__1="property: position; to: -93.667 2.5 29.048; dur: 7500;"
-            animation__2="property: position; to: -83.125 2.8 2.062; dur: 4500; easing: linear; startEvents: animationcomplete__1"
-            animation__3="property: position; to: -60.544 3.4 -26.416; dur: 5500; easing: linear; startEvents: animationcomplete__2"
-            animation__4="property: position; to: -41.033 4.0 -46.946; dur: 4500; easing: linear; startEvents: animationcomplete__3"
-            animation__5="property: position; to: -3.707 9.6 -47.260; dur: 4750; easing: linear; startEvents: animationcomplete__4"
-            animation__6="property: position; to: 48.108 10 -47.260; dur: 4750; easing: linear; startEvents: animationcomplete__5"
-            animation__7="property: position; to: 33.463 131.717 38.649; dur: 12000; easing: linear; startEvents: animationcomplete__6">
-            <a-cursor color="#FAFAFA"></a-cursor>
+    <a-curve id="track1" tangent="true" closed="false" tension="0.5" clone-along-curve="spacing: 1.5" gltf-model="models/wire.glb">
+      <a-curve-point position="-3.145 1.594 6.665"></a-curve-point>
+      <a-curve-point position="-6.636 -0.629 -5.889" mixin="small_boat" event-set__startPath="_event:click; _target:#player; mixin:followTrack1"></a-curve-point>
+      <a-curve-point position="-11.451 1.798 -13.962">
+        <a-entity mixin="click_vis red_box"></a-entity>
+        <a-entity layout="type: circle; radius: 1.25" animation="property: rotation; to: 0 0 360; loop: true; dur: 5000; easing:linear">
+          <a-entity mixin="click_vis red_box"></a-entity>
+          <a-entity mixin="click_vis red_box"></a-entity>
+          <a-entity mixin="click_vis red_box"></a-entity>
+          <a-entity mixin="click_vis red_box"></a-entity>
+          <a-entity mixin="click_vis red_box"></a-entity>
         </a-entity>
+      </a-curve-point>
+      <a-curve-point position="-11.364 9.496 -31.627" mixin="click_vis red_box"></a-curve-point>
+      <a-curve-point position="-11.364 15.446 -47.76" mixin="click_vis red_box"></a-curve-point>
+      <a-curve-point position="-6.234 7.396 -70.702" mixin="click_vis red_box"></a-curve-point>
+      <a-curve-point position="16.678 7.396 -81.64" mixin="click_vis red_box"></a-curve-point>
+      <a-curve-point position="34.567 -0.501 -76.826" mixin="click_vis red_box"></a-curve-point>
+      <a-curve-point position="46.716 -31.055 -76.826" mixin="click_vis red_box"></a-curve-point>
+    </a-curve>
 
-    </a-scene>
+
+    <a-entity id="player" position="-3.145 1.594 6.665" camera look-controls="pointerLockEnabled: true">
+      <a-cursor id="cursor" color="#FAFAFA"></a-cursor>
+      <a-cursor id="cursor-short" color="#FAFAFA" scale="1.125 1.125 1.125"></a-cursor>
+    </a-entity>
+
+  </a-scene>
 </body>
 
 </html>
