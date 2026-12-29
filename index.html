@@ -42,6 +42,7 @@
   <a-scene stats="true">
     <a-assets>
       <a-asset-item id="boat" src="models/boat.glb"></a-asset-item>
+      <a-mixin id="mouse_vis" event-set__changeVis="_event: mouseenter; visible: false"></a-mixin>
       <a-mixin id="click_vis" event-set__changeVis="_event: click; visible: false"></a-mixin>
       <a-mixin id="small_boat" gltf-model="#boat" scale="0.25 0.25 0.25"></a-mixin>
       <a-mixin id="red_box" geometry="primitive:box; height:0.5; width:0.5; depth:0.5" material="color: red" animation="property: rotation; to: 0 360 0; loop: true; dur: 5000; easing:linear"></a-mixin>
@@ -51,28 +52,28 @@
 
     <a-curve id="track1" tangent="true" closed="false" tension="0.5" clone-along-curve="spacing: 1.5" gltf-model="models/wire.glb">
       <a-curve-point position="-3.145 1.594 6.665"></a-curve-point>
-      <a-curve-point position="-6.636 -0.629 -5.889" mixin="small_boat" event-set__startPath="_event:click; _target:#player; mixin:followTrack1"></a-curve-point>
+      <a-curve-point class="clickable" position="-6.636 -0.629 -5.889" mixin="small_boat click_vis" event-set__startPath="_event:click; _target:#player; mixin:followTrack1"></a-curve-point>
       <a-curve-point position="-11.451 1.798 -13.962">
-        <a-entity mixin="click_vis red_box"></a-entity>
-        <a-entity layout="type: circle; radius: 1.25" animation="property: rotation; to: 0 0 360; loop: true; dur: 5000; easing:linear">
-          <a-entity mixin="click_vis red_box"></a-entity>
-          <a-entity mixin="click_vis red_box"></a-entity>
-          <a-entity mixin="click_vis red_box"></a-entity>
-          <a-entity mixin="click_vis red_box"></a-entity>
-          <a-entity mixin="click_vis red_box"></a-entity>
+        <a-entity class="clickable" mixin="mouse_vis red_box"></a-entity>
+        <a-entity class="clickable" layout="type: circle; radius: 1.25" animation="property: rotation; to: 0 0 360; loop: true; dur: 5000; easing:linear">
+          <a-entity class="clickable" mixin="mouse_vis red_box"></a-entity>
+          <a-entity class="clickable" mixin="mouse_vis red_box"></a-entity>
+          <a-entity class="clickable" mixin="mouse_vis red_box"></a-entity>
+          <a-entity class="clickable" mixin="mouse_vis red_box"></a-entity>
+          <a-entity class="clickable" mixin="mouse_vis red_box"></a-entity>
         </a-entity>
       </a-curve-point>
-      <a-curve-point position="-11.364 9.496 -31.627" mixin="click_vis red_box"></a-curve-point>
-      <a-curve-point position="-11.364 15.446 -47.76" mixin="click_vis red_box"></a-curve-point>
-      <a-curve-point position="-6.234 7.396 -70.702" mixin="click_vis red_box"></a-curve-point>
-      <a-curve-point position="16.678 7.396 -81.64" mixin="click_vis red_box"></a-curve-point>
-      <a-curve-point position="34.567 -0.501 -76.826" mixin="click_vis red_box"></a-curve-point>
-      <a-curve-point position="46.716 -31.055 -76.826" mixin="click_vis red_box"></a-curve-point>
+      <a-curve-point class="clickable" position="-11.364 9.496 -31.627" mixin="mouse_vis red_box"></a-curve-point>
+      <a-curve-point class="clickable" position="-11.364 15.446 -47.76" mixin="mouse_vis red_box"></a-curve-point>
+      <a-curve-point class="clickable" position="-6.234 7.396 -70.702" mixin="mouse_vis red_box"></a-curve-point>
+      <a-curve-point class="clickable" position="16.678 7.396 -81.64" mixin="mouse_vis red_box"></a-curve-point>
+      <a-curve-point class="clickable" position="34.567 -0.501 -76.826" mixin="mouse_vis red_box"></a-curve-point>
+      <a-curve-point class="clickable" position="46.716 -31.055 -76.826" mixin="mouse_vis red_box"></a-curve-point>
     </a-curve>
 
 
     <a-entity id="player" position="-3.145 1.594 6.665" camera look-controls="pointerLockEnabled: true">
-      <a-cursor id="cursor" color="#FAFAFA"></a-cursor>
+      <a-cursor id="cursor" material="color:#FAFAFA" animation__mouseenter="property: components.material.material.color; type: color; from: white; to: blue; dur: 500; dir: alternate; loop:1; easing:linear; startEvents:mouseenter" fuse="false" raycaster="objects: .clickable; far:15;"></a-cursor>
       <!-- <a-cursor id="cursor-short" color="#FAFAFA" scale="1.125 1.125 1.125"></a-cursor> -->
     </a-entity>
 
